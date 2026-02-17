@@ -1,0 +1,73 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Data Mahasiswa</ion-title>
+  </ion-toolbar>
+  <ion-toolbar color="primary">
+    <ion-searchbar placeholder="Cari Nama/NIM..." (ionInput)="cariData($event)"></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ idEdit ? 'Edit Data' : 'Tambah Data' }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-input label="NIM" labelPlacement="floating" fill="outline" [(ngModel)]="inputNim" placeholder="Masukkan NIM"></ion-input>
+      <br>
+      
+      <ion-input label="Nama Lengkap" labelPlacement="floating" fill="outline" [(ngModel)]="inputNama" placeholder="Masukkan Nama"></ion-input>
+      <br>
+
+      <ion-radio-group [(ngModel)]="inputJeniskelamin">
+        <div style="display: flex; gap: 20px; margin-bottom: 10px;">
+          <ion-radio value="L">Laki-laki</ion-radio>
+          <ion-radio value="P">Perempuan</ion-radio>
+        </div>
+      </ion-radio-group>
+
+      <ion-select label="Program Studi" labelPlacement="floating" fill="outline" [(ngModel)]="inputProdi">
+        <ion-select-option value="Teknik Informatika">Teknik Informatika</ion-select-option>
+        <ion-select-option value="Sistem Informasi">Sistem Informasi</ion-select-option>
+        <ion-select-option value="DKV">DKV</ion-select-option>
+      </ion-select>
+      <br>
+
+      <ion-button expand="block" color="success" (click)="simpanData()">
+        {{ idEdit ? 'Simpan Perubahan' : 'Tambah Mahasiswa' }}
+      </ion-button>
+
+      <ion-button *ngIf="idEdit" expand="block" color="medium" fill="clear" (click)="resetForm()">
+        Batal Edit
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list>
+    <ion-item-sliding *ngFor="let mhs of hasilPencarian">
+      
+      <ion-item>
+        <ion-label>
+          <h2>{{ mhs.nama }} ({{ mhs.nim }})</h2>
+          <p>{{ mhs.jurusan }} - {{ mhs.jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan' }}</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="primary" (click)="editData(mhs)">
+          <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+        </ion-item-option>
+        <ion-item-option color="danger" (click)="konfirmasiHapus(mhs.id)">
+          <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+
+    </ion-item-sliding>
+  </ion-list>
+
+</ion-content>
